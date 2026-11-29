@@ -245,3 +245,6 @@ main { margin-left: 25vw; padding: 0 var(--gut); }
 }
 /* 27 nov 2026 · intro: la "p" de Campos ya no toca la línea de la información */
 .i-name { padding-bottom: .12em; }
+
+/* 29 nov 2026 · títulos de proyecto en el azul de la intro */
+.left .name { color: #0412d0; }
