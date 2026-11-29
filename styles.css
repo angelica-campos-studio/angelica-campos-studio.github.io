@@ -247,4 +247,4 @@ main { margin-left: 25vw; padding: 0 var(--gut); }
 .i-name { padding-bottom: .12em; }
 
 /* 29 nov 2026 · títulos de proyecto en el azul de la intro */
-.left .name, .left .role, .left .bio p:not(.jump), .left .bio a.plain { color: #0412d0; }
+.n-dot { display: inline-block; width: .2em; height: .2em; margin-left: .18em; border-radius: 50%; background: #0412d0; box-shadow: 0 0 0 .035em var(--page), 0 0 0 .06em #0412d0; vertical-align: baseline; }
