@@ -4,7 +4,7 @@
    Fuente: Neue Haas Grotesk en cargo (licencia de cargo) → Helvetica Neue, su versión de sistema en Mac e iPhone. */
 :root {
   --ink: #252557;          /* texto, medido: rgb(37,37,87) */
-  --link: #cc5345;         /* enlaces, medido: rgb(204,83,69) */
+  --link: #bf4536;         /* 29 nov 2026: rojizo original un punto más oscuro (antes #cc5345) para pasar AA */
   --page: #ffffff;
   --gut: 24px;             /* margen exterior, medido */
   --gap: 6px;              /* entre imágenes, medido */
@@ -247,4 +247,3 @@ main { margin-left: 25vw; padding: 0 var(--gut); }
 .i-name { padding-bottom: .12em; }
 
 /* 29 nov 2026 · títulos de proyecto en el azul de la intro */
-.n-dot { display: inline-block; width: .2em; height: .2em; margin-left: .18em; border-radius: 50%; background: #0412d0; box-shadow: 0 0 0 .035em var(--page), 0 0 0 .06em #0412d0; vertical-align: baseline; }
