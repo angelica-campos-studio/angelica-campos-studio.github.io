@@ -293,3 +293,7 @@ html.lb-on { overflow: hidden; }
 .lb-p:hover svg, .slideshow .prev:hover svg { transform: translateX(-2px); }
 .lb-x:hover svg { transform: rotate(90deg); }
 @media (prefers-reduced-motion: reduce) { .lb, .lb img, .lb-c, .lb button, .lb button svg, .slideshow button, .slideshow button svg { transition: none; animation: none !important; } }
+
+/* 12 dic 2026 · una línea de aire más antes de Discover (tras «as I go») y antes de London (tras «Test · Measure») */
+.left .bio .how { margin-top: calc(20px + var(--line)); }
+.left .bio .how + .sep + .contact { margin-top: calc(var(--line) * 2); }
