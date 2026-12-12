@@ -297,3 +297,8 @@ html.lb-on { overflow: hidden; }
 /* 12 dic 2026 · una línea de aire más antes de Discover (tras «as I go») y antes de London (tras «Test · Measure») */
 .left .bio .how { margin-top: calc(20px + var(--line)); }
 .left .bio .how + .sep + .contact { margin-top: calc(var(--line) * 2); }
+
+/* 12 dic 2026 · caso Ai Weiwei en la fórmula de Blanca: titular con resultado resaltado y etiquetas de sección */
+.ptitle mark { background: linear-gradient(transparent 52%, #dcf59a 52%); color: inherit; padding: 0 .1em; }
+.ptext .psub { font-size: inherit; font-weight: 600; line-height: inherit; margin: calc(var(--line) * 1.5) 0 calc(var(--line) * .5); }
+.ptext .psub span { display: block; font-weight: 400; opacity: .6; }
