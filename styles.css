@@ -273,3 +273,23 @@ main { margin-left: 25vw; padding: 0 var(--gut); }
 html.lb-on { overflow: hidden; }
 @media (max-width: 767px) { .lb { padding: 2vh 2vw; } .lb-p, .lb-n { display: none; } }
 @media (prefers-reduced-motion: reduce) { .lb, .lb img, .lb button { transition: none; } }
+
+/* 12 dic 2026 · fina coquetería: entrada escalonada, deriva según la dirección, anillo suave al pasar, contador */
+.lb { transition: opacity .5s cubic-bezier(.4,0,.2,1); }
+.lb img { transform: translateX(0) scale(1); transition: opacity .38s ease, transform .75s cubic-bezier(.22,1,.36,1); }
+.lb:not(.open) img { opacity: 0; transform: translateY(14px) scale(.985); }
+.lb img.swap { opacity: 0; transform: translateX(var(--dx, 0px)) scale(.985); }
+.lb.open button { animation: lbBtn .7s cubic-bezier(.22,1,.36,1) both; }
+.lb.open .lb-x { animation-delay: .35s; } .lb.open .lb-p { animation-delay: .42s; } .lb.open .lb-n { animation-delay: .49s; }
+@keyframes lbBtn { from { opacity: 0; } to { opacity: 1; } }
+.lb-c { position: absolute; bottom: 22px; left: 0; right: 0; text-align: center; font-size: 12px; letter-spacing: .14em; color: #0412d0;
+  font-variant-numeric: tabular-nums; pointer-events: none; opacity: 0; transition: opacity .5s ease .5s; }
+.lb.open .lb-c { opacity: .85; }
+.lb-c[hidden] { display: none; }
+.lb button, .slideshow button { transition: background .25s ease, transform .25s ease, box-shadow .3s ease; }
+.lb button:hover, .slideshow button:hover { box-shadow: inset 0 0 0 4.5px rgba(255,254,247,.7), 0 0 0 7px rgba(4,18,208,.14); }
+.lb button svg, .slideshow button svg { transition: transform .3s cubic-bezier(.22,1,.36,1); }
+.lb-n:hover svg, .slideshow .next:hover svg { transform: translateX(2px); }
+.lb-p:hover svg, .slideshow .prev:hover svg { transform: translateX(-2px); }
+.lb-x:hover svg { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { .lb, .lb img, .lb-c, .lb button, .lb button svg, .slideshow button, .slideshow button svg { transition: none; animation: none !important; } }
