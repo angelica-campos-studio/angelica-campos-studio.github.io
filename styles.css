@@ -191,8 +191,8 @@ main { margin-left: 25vw; padding: 0 var(--gut); }
 .left .cards.has-active .card.active img { opacity: 1; border-bottom-color: var(--link); }
 
 /* Flechas de carrusel: círculo de marca semitransparente */
-.slideshow button { width: 44px; height: 44px; padding: 0; border-radius: 50%; color: var(--page); display: grid; place-items: center;
-  background: rgba(4,18,208,.55); box-shadow: inset 0 0 0 4.5px rgba(255,254,247,.7), inset 0 0 0 3px rgba(4,18,208,0);
+.slideshow button { width: 32px; height: 32px; padding: 0; border-radius: 50%; color: var(--page); display: grid; place-items: center;
+  background: rgba(4,18,208,.55); box-shadow: inset 0 0 0 3.2px rgba(255,254,247,.7), inset 0 0 0 3px rgba(4,18,208,0);
   transition: background .2s ease, transform .2s ease; }
 .slideshow button:hover { background: rgba(4,18,208,.9); transform: translateY(-50%) scale(1.06); }
 .slideshow button:active { transform: translateY(-50%) scale(.96); }
@@ -224,7 +224,7 @@ main { margin-left: 25vw; padding: 0 var(--gut); }
   .i-meta { grid-template-columns: 1fr; row-gap: 10px; margin-top: 14px; }
   .i-role, .i-c span { white-space: nowrap; }
   .i-role { font-size: 15px; }
-  .slideshow button { width: 34px; height: 34px; background: rgba(4,18,208,.5); box-shadow: inset 0 0 0 3.5px rgba(255,254,247,.7); }
+  .slideshow button { width: 30px; height: 30px; background: rgba(4,18,208,.5); box-shadow: inset 0 0 0 3px rgba(255,254,247,.7); }
   .slideshow .prev { left: 8px; } .slideshow .next { right: 8px; }
   .bio p + p, .bio .contact { margin-top: 16px; }
   /* home móvil: índice pegado al pie de la pantalla, "View work" justo encima, aire en medio */
@@ -257,17 +257,17 @@ main { margin-left: 25vw; padding: 0 var(--gut); }
 .lb img { max-width: 100%; max-height: 92vh; width: auto; height: auto; object-fit: contain; cursor: zoom-out;
   opacity: 1; transform: none; transition: opacity .3s ease, transform .5s cubic-bezier(.22,1,.36,1); }
 .lb:not(.open) img, .lb img.swap { opacity: 0; transform: scale(.985); }
-.lb button { position: absolute; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; color: var(--page); cursor: pointer; display: grid; place-items: center;
-  background: rgba(4,18,208,.55); box-shadow: inset 0 0 0 4.5px rgba(255,254,247,.7), inset 0 0 0 3px rgba(4,18,208,0);
+.lb button { position: absolute; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; color: var(--page); cursor: pointer; display: grid; place-items: center;
+  background: rgba(4,18,208,.55); box-shadow: inset 0 0 0 3.2px rgba(255,254,247,.7), inset 0 0 0 3px rgba(4,18,208,0);
   transition: background .2s ease, transform .2s ease; }
 .lb button[hidden] { display: none; }
 .lb button:hover { background: rgba(4,18,208,.9); }
 .lb button:focus-visible { outline: 2px solid #0412d0; outline-offset: 3px; }
-.lb-x { top: 16px; right: 16px; }
+.lb-x { top: 20px; right: 20px; }
 .lb-x:hover { transform: scale(1.06); } .lb-x:active { transform: scale(.96); }
 .lb-p, .lb-n { top: 50%; transform: translateY(-50%); }
 .lb-p:hover, .lb-n:hover { transform: translateY(-50%) scale(1.06); } .lb-p:active, .lb-n:active { transform: translateY(-50%) scale(.96); }
-.lb-p { left: 16px; } .lb-n { right: 16px; }
+.lb-p { left: 20px; } .lb-n { right: 20px; }
 .lb button svg { width: 46%; height: 46%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; }
 .lb-x svg { width: 40%; height: 40%; }
 html.lb-on { overflow: hidden; }
@@ -287,7 +287,7 @@ html.lb-on { overflow: hidden; }
 .lb.open .lb-c { opacity: .85; }
 .lb-c[hidden] { display: none; }
 .lb button, .slideshow button { transition: background .25s ease, transform .25s ease, box-shadow .3s ease; }
-.lb button:hover, .slideshow button:hover { box-shadow: inset 0 0 0 4.5px rgba(255,254,247,.7), 0 0 0 7px rgba(4,18,208,.14); }
+.lb button:hover, .slideshow button:hover { box-shadow: inset 0 0 0 3.2px rgba(255,254,247,.7), 0 0 0 5px rgba(4,18,208,.14); }
 .lb button svg, .slideshow button svg { transition: transform .3s cubic-bezier(.22,1,.36,1); }
 .lb-n:hover svg, .slideshow .next:hover svg { transform: translateX(2px); }
 .lb-p:hover svg, .slideshow .prev:hover svg { transform: translateX(-2px); }
