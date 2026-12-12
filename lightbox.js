@@ -1,4 +1,4 @@
-// 11 dic 2026 · Ver en grande al hacer clic, como en cargo. Pantalla blanca, flechas en el azul del sitio,
+// 11 dic 2026 · Ver en grande al hacer clic, como en cargo. Pantalla blanca; controles = círculo azul del carrusel; fundido suave al abrir, cerrar y pasar;
 // Esc o clic fuera para cerrar, flechas del teclado para pasar; recorre las imágenes del mismo proyecto.
 (function () {
   var box = document.createElement('div');
@@ -7,7 +7,7 @@
   box.setAttribute('aria-modal', 'true');
   box.setAttribute('aria-label', 'Image viewer');
   box.hidden = true;
-  box.innerHTML = '<img alt=""><button class="lb-x" aria-label="Close">&times;</button>' +
+  box.innerHTML = '<img alt=""><button class="lb-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>' +
     '<button class="lb-p" aria-label="Previous image"><svg viewBox="0 0 24 48" aria-hidden="true"><path d="M20 4 4 24l16 20"/></svg></button>' +
     '<button class="lb-n" aria-label="Next image"><svg viewBox="0 0 24 48" aria-hidden="true"><path d="m4 4 16 20L4 44"/></svg></button>';
   document.body.appendChild(box);
@@ -28,10 +28,12 @@
     });
     return out;
   }
-  function show() {
-    var im = list[k];
-    big.src = best(im);
-    big.alt = im.alt;
+  big.addEventListener('load', function () { big.classList.remove('swap'); });
+  big.addEventListener('error', function () { big.classList.remove('swap'); });
+  function show(first) {
+    var im = list[k], src = best(im), alt = im.alt;
+    big.classList.add('swap');
+    setTimeout(function () { big.src = src; big.alt = alt; }, first ? 0 : 160);
     var many = list.length > 1;
     box.querySelector('.lb-p').hidden = !many;
     box.querySelector('.lb-n').hidden = !many;
@@ -42,15 +44,17 @@
     var u = best(im);
     k = Math.max(0, list.findIndex(function (x) { return best(x) === u; }));
     back = document.activeElement;
-    show();
+    show(true);
     box.hidden = false;
+    void box.offsetWidth;
+    setTimeout(function () { box.classList.add('open'); }, 20);
     document.documentElement.classList.add('lb-on');
     box.querySelector('.lb-x').focus();
   }
   function close() {
-    box.hidden = true;
-    big.removeAttribute('src');
+    box.classList.remove('open');
     document.documentElement.classList.remove('lb-on');
+    setTimeout(function () { if (!box.classList.contains('open')) { box.hidden = true; big.removeAttribute('src'); } }, 360);
     if (back && back.focus) back.focus();
   }
   function step(d) { k = (k + d + list.length) % list.length; show(); }
