@@ -299,6 +299,8 @@ html.lb-on { overflow: hidden; }
 .left .bio .how + .sep + .contact { margin-top: calc(var(--line) * 2); }
 
 /* 12 dic 2026 · caso Ai Weiwei en la fórmula de Blanca: titular con resultado resaltado y etiquetas de sección */
-.ptitle mark { background: linear-gradient(transparent 52%, #dcf59a 52%); color: inherit; padding: 0 .1em; }
+.ptitle mark { background: rgba(4,18,208,.13); color: inherit; padding: .04em .22em; border-radius: 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .ptext .psub { font-size: inherit; font-weight: 600; line-height: inherit; margin: calc(var(--line) * 1.5) 0 calc(var(--line) * .5); }
-.ptext .psub span { display: block; font-weight: 400; opacity: .6; }
+.ptext .psub span { display: block; font-weight: 700; opacity: .9; }
+/* 12 dic 2026 · su pedido: titular entero con realce azul; más bold en los metadatos y en las etiquetas de sección del caso Ai Weiwei */
+#ai-weiwei .pmeta, #ai-weiwei .pmeta .k { font-weight: 700; }
