@@ -17,6 +17,13 @@
 
     var i = 1, busy = false, near = false, visible = false, focused = false, hovered = false, timer = null;
     var all = track.children;
+    // Número de slide ("1 / 4") en los carruseles de proceso
+    var num = null;
+    if (show.classList.contains('deck')) {
+      num = document.createElement('span');
+      num.className = 'num'; num.setAttribute('aria-hidden', 'true');
+      show.appendChild(num);
+    }
     function place(anim) {
       track.style.transition = anim ? 'transform ' + SPEED + 'ms ease' : 'none';
       track.style.transform = 'translateX(' + (-100 * i) + '%)';
@@ -24,6 +31,7 @@
         var on = k === i;
         all[k].setAttribute('aria-hidden', on ? 'false' : 'true');
       }
+      if (num) num.textContent = ((i - 1 + n) % n + 1) + ' / ' + n;
       load();
     }
     // Solo los carruseles cercanos a la pantalla piden sus imágenes (actual y vecinas), y quedan decodificadas antes de deslizar

@@ -101,6 +101,8 @@
     box.querySelector('.lb-n').hidden = !many;
     c.hidden = !many;
     c.textContent = ('0' + (k + 1)).slice(-2) + ' / ' + ('0' + list.length).slice(-2);
+    var pr = list[k].closest && list[k].closest('.process .slide');   // slides de proceso: su propio número, "1 / 4"
+    if (pr) c.textContent = pr.getAttribute('aria-label').replace(' of ', ' / ');
   }
   function open(im) {
     var sec = im.closest('.project');
