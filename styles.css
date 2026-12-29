@@ -249,14 +249,16 @@ main { margin-left: 25vw; padding: 0 var(--gut); }
 /* 29 nov 2026 · títulos de proyecto en el azul de la intro */
 
 /* 12 dic 2026 · ver en grande (lightbox.js): mismos controles que el carrusel (círculo azul de marca) y animaciones suaves */
-.project img { cursor: zoom-in; }
-.lb { position: fixed; inset: 0; z-index: 80; background: rgb(255 255 255 / .97); display: flex; align-items: center; justify-content: center; padding: 4vh 6vw; cursor: zoom-out;
+.project img, .project video { cursor: zoom-in; }
+.project [data-play] img { cursor: pointer; }
+.lb { position: fixed; inset: 0; z-index: 80; background: #fff; display: flex; align-items: center; justify-content: center; padding: 4vh 6vw; cursor: zoom-out;
   opacity: 0; transition: opacity .35s ease; }
 .lb.open { opacity: 1; }
 .lb[hidden] { display: none; }
-.lb img { max-width: 100%; max-height: 92vh; width: auto; height: auto; object-fit: contain; cursor: zoom-out;
-  opacity: 1; transform: none; transition: opacity .3s ease, transform .5s cubic-bezier(.22,1,.36,1); }
-.lb:not(.open) img, .lb img.swap { opacity: 0; transform: scale(.985); }
+/* 29 dic 2026 · marco fijo: todas las piezas ocupan el mismo hueco y solo hay fundido */
+.lb-s { position: relative; width: 100%; height: 100%; }
+.lb-s > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; cursor: zoom-out; opacity: 0; transition: opacity .4s ease; }
+.lb-s > .on { opacity: 1; }
 .lb button { position: absolute; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; color: var(--page); cursor: pointer; display: grid; place-items: center;
   background: rgba(4,18,208,.55); box-shadow: inset 0 0 0 3.2px rgba(255,254,247,.7), inset 0 0 0 3px rgba(4,18,208,0);
   transition: background .2s ease, transform .2s ease; }
@@ -272,13 +274,10 @@ main { margin-left: 25vw; padding: 0 var(--gut); }
 .lb-x svg { width: 40%; height: 40%; }
 html.lb-on { overflow: hidden; }
 @media (max-width: 767px) { .lb { padding: 2vh 2vw; } .lb-p, .lb-n { display: none; } }
-@media (prefers-reduced-motion: reduce) { .lb, .lb img, .lb button { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .lb, .lb-s > *, .lb button { transition: none; } }
 
 /* 12 dic 2026 · fina coquetería: entrada escalonada, deriva según la dirección, anillo suave al pasar, contador */
 .lb { transition: opacity .5s cubic-bezier(.4,0,.2,1); }
-.lb img { transform: translateX(0) scale(1); transition: opacity .38s ease, transform .75s cubic-bezier(.22,1,.36,1); }
-.lb:not(.open) img { opacity: 0; transform: translateY(14px) scale(.985); }
-.lb img.swap { opacity: 0; transform: translateX(var(--dx, 0px)) scale(.985); }
 .lb.open button { animation: lbBtn .7s cubic-bezier(.22,1,.36,1) both; }
 .lb.open .lb-x { animation-delay: .35s; } .lb.open .lb-p { animation-delay: .42s; } .lb.open .lb-n { animation-delay: .49s; }
 @keyframes lbBtn { from { opacity: 0; } to { opacity: 1; } }
@@ -292,7 +291,7 @@ html.lb-on { overflow: hidden; }
 .lb-n:hover svg, .slideshow .next:hover svg { transform: translateX(2px); }
 .lb-p:hover svg, .slideshow .prev:hover svg { transform: translateX(-2px); }
 .lb-x:hover svg { transform: rotate(90deg); }
-@media (prefers-reduced-motion: reduce) { .lb, .lb img, .lb-c, .lb button, .lb button svg, .slideshow button, .slideshow button svg { transition: none; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .lb, .lb-s > *, .lb-c, .lb button, .lb button svg, .slideshow button, .slideshow button svg { transition: none; animation: none !important; } }
 
 /* 12 dic 2026 · una línea de aire más antes de Discover (tras «as I go») y antes de London (tras «Test · Measure») */
 .left .bio .how { margin-top: calc(20px + var(--line)); }
@@ -304,3 +303,8 @@ html.lb-on { overflow: hidden; }
 .ptext .psub span { display: block; font-weight: 700; opacity: .9; }
 /* 12 dic 2026 · su pedido: titular entero con realce azul; más bold en los metadatos y en las etiquetas de sección del caso Ai Weiwei */
 #ai-weiwei .pmeta, #ai-weiwei .pmeta .k { font-weight: 700; }
+/* 29 dic 2026 · en móvil las flechas del visor van abajo, junto al contador, para no tapar la pieza */
+@media (max-width: 767px) {
+  .lb .lb-p, .lb .lb-n, .lb .lb-p:hover, .lb .lb-n:hover, .lb .lb-p:active, .lb .lb-n:active { top: auto; bottom: 14px; transform: none; }
+  .lb .lb-p { left: calc(50% - 88px); } .lb .lb-n { right: calc(50% - 88px); }
+}
