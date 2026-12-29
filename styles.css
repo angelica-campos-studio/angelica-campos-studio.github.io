@@ -308,3 +308,14 @@ html.lb-on { overflow: hidden; }
   .lb .lb-p, .lb .lb-n, .lb .lb-p:hover, .lb .lb-n:hover, .lb .lb-p:active, .lb .lb-n:active { top: auto; bottom: 14px; transform: none; }
   .lb .lb-p { left: calc(50% - 88px); } .lb .lb-n { right: calc(50% - 88px); }
 }
+
+/* 29 dic 2026 · Ai Weiwei: diapositivas de proceso en slider, sin avance automático y con las flechas debajo para no tapar el texto */
+.slideshow.deck { aspect-ratio: auto; padding-bottom: 46px; }
+.deck .track { height: auto; aspect-ratio: 16 / 9; }
+.deck picture { display: block; width: 100%; height: 100%; }
+.slideshow.deck button, .slideshow.deck button:hover, .slideshow.deck button:active { top: auto; bottom: 6px; transform: none; }
+.slideshow.deck .prev { left: calc(50% - 40px); } .slideshow.deck .next { right: calc(50% - 40px); }
+@media (max-width: 767px) { .deck .track { aspect-ratio: 358 / 860; } }
+/* zoom con los dedos en el visor */
+.lb, .lb-s > * { touch-action: none; }
+.lb.zoomed .lb-p, .lb.zoomed .lb-n, .lb.zoomed .lb-c { visibility: hidden; }

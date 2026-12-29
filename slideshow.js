@@ -11,7 +11,7 @@
     var n = track.children.length;
     // clones a los dos lados para el bucle infinito
     var first = track.children[0].cloneNode(true), last = track.children[n - 1].cloneNode(true);
-    [first, last].forEach(function (c) { c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; }); });
+    [first, last].forEach(function (c) { c.setAttribute('aria-hidden', 'true'); c.setAttribute('data-clone', ''); c.querySelectorAll('a').forEach(function (a) { a.tabIndex = -1; }); });
     track.appendChild(first);
     track.insertBefore(last, track.children[0]);
 
@@ -48,7 +48,7 @@
     }
     function restart() {
       clearInterval(timer);
-      if (!reduce && visible && !focused && !hovered && !document.hidden) timer = setInterval(function () { go(i + 1); }, AUTOPLAY);
+      if (!show.hasAttribute('data-manual') && !reduce && visible && !focused && !hovered && !document.hidden) timer = setInterval(function () { go(i + 1); }, AUTOPLAY);
     }
     place(false);
 
