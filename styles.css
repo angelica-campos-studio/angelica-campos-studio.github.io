@@ -321,3 +321,11 @@ html.lb-on { overflow: hidden; }
 /* zoom con los dedos en el visor */
 .lb, .lb-s > * { touch-action: none; }
 .lb.zoomed .lb-p, .lb.zoomed .lb-n, .lb.zoomed .lb-c { visibility: hidden; }
+
+/* 31 dic 2026 · pausa del clip de VELA: mismo azul que las flechas, opaco para que el texto se lea */
+.has-pause { position: relative; }
+.vpause { position: absolute; right: 12px; bottom: 12px; min-width: 62px; min-height: 32px; padding: 0 14px; border: 0; border-radius: 999px;
+  font: inherit; font-size: var(--fs-body); font-weight: 500; color: var(--page); background: rgb(4,18,208); cursor: pointer; }
+.vpause:hover { background: var(--ink); }
+.vpause:active { transform: scale(.97); }
+.vpause:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
